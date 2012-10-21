@@ -6,7 +6,7 @@ The most drastic way to customize your results is simply not to use the `bento_s
 
 The built-in bento_search templates are written to be more-or-less presentable without any CSS at all, but the right CSS can make them a lot more usable.  The built-in templates take advantage of some bootstrap classes -- you certainly don't need to use bootstrap with bento_search, but you may want to manually add some CSS to duplicate some aspects of the bootstrap styles if not using it. You can look at the `sample_megasearch` app to see how results display with bootstrap, and decide if there is some CSS you want to copy to get closer to that. 
 
-With or without bootstrap, the built-in templates try to provide semantic CSS classes in all the right places to allow flexible styling. 
+With or without bootstrap, the built-in templates try to provide semantic CSS classes (usually prefixed `bento_`) in all the right places to allow flexible styling. 
 
 TODO: suggested_styles asset pipeline include. 
 
