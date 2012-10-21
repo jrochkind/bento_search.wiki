@@ -1,0 +1,1 @@
+Welcome to the bento_search wiki!
