@@ -18,7 +18,7 @@ See default strings and keys in `./config/locales/en.yml`. You can over-ride the
 
 ## Helpers and Presenters
 
-## Decorators: Customizing links or output on an engine-by-engine basis
+## Item Decorators: Customizing links or output on an engine-by-engine basis
 
 ## Custom templates
 
