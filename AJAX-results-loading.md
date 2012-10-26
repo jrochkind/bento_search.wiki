@@ -38,6 +38,7 @@ serve the HTML results -- as well as configuring routing for the SearchControlle
 * An engine you want to have AJAX-loaded results needs to be globally
   registered with BentoSearch.register_engine, and needs to have been configured
   with `allow_routable_results = true`
+
           BentoSearch.register_engine("gbs") do |conf|
             # ...
             conf.allow_routable_results = true
