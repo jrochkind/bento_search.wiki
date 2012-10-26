@@ -1,1 +1,1 @@
-Welcome to the bento_search wiki!
+See [list of pages](./pages)
