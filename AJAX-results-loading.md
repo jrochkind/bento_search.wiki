@@ -112,7 +112,7 @@ or suggest an api.
 
 ## Custom display
 
-TODO
+TODO expand docs here
 
 * wrapper partial can be specified in config
 * an html5 `<meta itemprop="total_items">$count</meta>` is in html snippet,
