@@ -30,7 +30,7 @@ Bento_search's decorators can call `_h` to get an object that implements current
 
 Here's an example custom decorator. You could put the source code for the custom decorator in your local `./app/decorators`, or any other `app` sub-class, or, for simple cases, even inline in your bento_search configuration initializer. 
 
-~~~~ruby
+```ruby
     class ArticleDecorator < BentoSearch::StandardDecorator
 
       # Redefine where a title link will go. Could return nil if you want no
@@ -83,13 +83,13 @@ Here's an example custom decorator. You could put the source code for the custom
         (self.format != "Article") ? super : nil
       end            
     end
-~~~~
+```
 
 And then you'd configure one or more bento_search engines to use your
 custom decorator, with a for_display.decorator configuration key,
 set to the String name of your decorator class. 
 
-~~~~ruby
+```ruby
    BentoSearch.register_engine("something") do |config|
       #....
       config.for_display do |display|
@@ -97,7 +97,7 @@ set to the String name of your decorator class.
         decorator = "ArticleDecorator"
       end
    end
-~~~~
+```
 
 ## Custom templates
 
