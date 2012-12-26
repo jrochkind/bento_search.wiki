@@ -20,7 +20,7 @@ See default strings and keys in `./config/locales/en.yml`. You can over-ride the
 
 Lots of presentational logic is kept in a "Decorator" class, that wraps BentoSearch::ItemResult.  A decorator, in this case, is an object that passes all methods down to the wrapped base class, but adds some new methods, and potentially overrides some methods from the original base object too. 
 
-The bento_search default decorator is at (`./app/item_decorators/bento_search/standard_decorator.rb`)[https://github.com/jrochkind/bento_search/blob/master/app/item_decorators/bento_search/standard_decorator.rb], and it's applied using the `bento_decorate` helper method, invoked in the standard view template at (`./app/views/bento_search/_std_item.html.erb`)[https://github.com/jrochkind/bento_search/blob/master/app/views/bento_search/_std_item.html.erb] . 
+The bento_search default decorator is at [`./app/item_decorators/bento_search/standard_decorator.rb`](https://github.com/jrochkind/bento_search/blob/master/app/item_decorators/bento_search/standard_decorator.rb), and it's applied using the `bento_decorate` helper method, invoked in the standard view template at [`./app/views/bento_search/_std_item.html.erb`](https://github.com/jrochkind/bento_search/blob/master/app/views/bento_search/_std_item.html.erb).
 
 If you'd like to customize this presentational logic (or even add entirely new methods for use in your own code), you can write a custom decorator -- usually as a sub-class of the StandardDecorator -- and over-ride or re-define methods.
 
