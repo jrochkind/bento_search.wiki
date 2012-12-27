@@ -176,4 +176,30 @@ set to the String name of your decorator class.
 
 ## Custom templates
 
+The bento_search helper method by default will use built-in partial templates:
+
+* `bento_search/search_error` when error occurs.
+* `bento_search/no_results` for no results message.
+* `bento_search/std_item` for displaying an individual item with results
+
+Each template has the `BentoSearch::Results` item passed in in local `results`. The item template also has the `BentoSearch::ResultItem` in local `item`. 
+
+You can supply custom local templates for each of these rules in engine configuration, supplying the name of a local template:
+
+```ruby
+BentoSearch.register_engine('some_engine') do |config|
+
+   config.for_display do |display|
+      display.error_partial      = 'bento/my_error'
+      display.no_results_partial = 'bento/my_no_results'
+      display.item_partial       = 'my_bento_item'
+   end
+end
+```
+
+You might want to start from built-in partials, copy them to a local name and customize. 
+
+(Maybe to do: Decorator helper method to determine item_partial, so it can be dynamically
+determined based on individual item? Would this be useful?)
+
 ## Partial wrappers
