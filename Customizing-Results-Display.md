@@ -188,7 +188,6 @@ You can supply custom local templates for each of these rules in engine configur
 
 ```ruby
 BentoSearch.register_engine('some_engine') do |config|
-
    config.for_display do |display|
       display.error_partial      = 'bento/my_error'
       display.no_results_partial = 'bento/my_no_results'
