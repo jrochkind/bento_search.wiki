@@ -28,7 +28,7 @@ Another common use of a custom decorator is to add or change links displayed wit
 
 Bento_search's decorators can call `_h` to get an object that implements current Rails helpers, and `_base` to access the base wrapped model directly (only occasionally needed, when you want to call a pre-decorated implementation). 
 
-Here's an example custom decorator. You could put the source code for the custom decorator in your local `./app/decorators`, or any other `app` sub-class, or, for simple cases, even inline in your bento_search configuration initializer. 
+Here's an example custom decorator. You could put the source code for the custom decorator in your local `./app/decorators`, or any other `app` sub-class, or, for simple cases, even inline in your bento_search configuration initializer.  
 
 ```ruby
     class ArticleDecorator < BentoSearch::StandardDecorator
@@ -81,7 +81,82 @@ Here's an example custom decorator. You could put the source code for the custom
         # is required to avoid conflicting with something weird 
         # in ruby (Kernel#format somehow?)
         (self.format != "Article") ? super : nil
-      end            
+      end     
+
+      # Over-ridden to make author names links to author fielded
+      # searches. Not neccesarily ideal to copy-paste all this logic,
+      # but better than the whole template I think.
+      #
+      # Another option would be moving this whole thing to a view
+      # partial, and over-riding display_authors_list to _h.render it. 
+      #
+      # bento_single_search_path is a helper defined by our local app
+      # config/routes.rb routing. 
+      def render_authors_list
+        parts = []
+        
+        first_three = self.authors.slice(0,3) 
+            
+        first_three.each_with_index do |author, index|
+          author_display = self.author_display(author)
+          
+          parts << _h.content_tag("span", :class => "author") do
+            _h.content_tag("a", 
+              author_display, 
+              :href => _h.bento_single_search_path("articles", 
+                          :q => '"' + author_display + '"',
+                          :search_field => "author")
+              )
+          end
+          if (index + 1) < first_three.length
+            parts << "; "
+          end      
+        end
+        
+        if self.authors.length > 3
+          parts << I18n.t("bento_search.authors_et_al")
+        end
+        
+        return _h.safe_join(parts, "")
+      end
+    
+      # Custom method added locally. 
+      # Only if there's an ISSN, returns an <a> tag with source_title label,
+      # linking to Find It OpenURL resolver by issn. Otherwise, return nil.  
+      def source_title_openurl_link
+        return nil unless self.issn
+        
+        url = "http://findit.library.jhu.edu/resolve?rft.issn=#{CGI.escape self.issn}&rft.jtitle=#{CGI.escape self.source_title}&rfr_id=#{CGI.escape 'http://catalyst.library.jhu.edu/search/articles'}" 
+        
+        return _h.link_to(self.source_title, url)
+      end
+      
+      # Over-ridden from standard decorator so we can make journal titles
+      # links to our link resolver. Again not the greatest to copy-paste
+      # all this code, but better than copy-pasting even more code!
+      def render_source_info
+        parts = []
+        
+        if self.source_title.present?
+          parts << _h.content_tag("span", I18n.t("bento_search.published_in"), :class=> "source_label")
+          if link = self.source_title_openurl_link
+            parts << _h.content_tag("span", link, :class => "source_title")
+          else
+            parts << _h.content_tag("span", self.source_title, :class => "source_title")
+          end
+          parts << ". "
+        elsif self.publisher.present?
+          parts << _h.content_tag("span", self.publisher, :class => "publisher")
+          parts << ". "
+        end
+        
+        if text = self.render_citation_details
+          parts << text << "."
+        end
+            
+        return _h.safe_join(parts, "")
+      end  
+       
     end
 ```
 
