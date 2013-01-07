@@ -29,3 +29,13 @@ You might want to register the RIS mime type with your app for this to work smoo
 Not every engine supports `#unique_id` or the `#get(unique_id)` function -- look in engine source code, or check `some_engine.respond_to?(:get)`.  If an engine supports `#get`, it ought to support `#unique_id` too, but some engines may support `#unique_id` without `#get`. 
 
 ## Refworks Export
+
+Refworks accepts imports (to Refworks) in multiple formats, including the RIS Format, which is quite well supported. So you can use the export to RIS feature to transfer to refworks. See Refworks own documentation at http://www.refworks.com/DirectExport.htm
+
+Use `&filter=RIS%20Format`  and `&encoding=65001` (UTF8, BentoSearch RIS exports should be UTF8). 
+
+You supply a callback URL to Refworks, a URL where Refworks can connect back to your app and get one or more records in RIS format. 
+
+An added challenge with Refworks exports, however, is around authentication. If you are using bento_search with an engine whose results can only be shown to authenticated users, then normally you protect actions revealing these results, requiring authentication. But the callback URL can't require authentication, or Refworks couldn't get to it. But if you do not require any authentication here, than if a third party knew of the refworks callback URL, they could use it to download metadata that they ought not to have access to. 
+
+There are a variety of possible solutions here. One odd one I am experimenting with is actually encrypting the unique_id in the refworks callback URL, using the Rails ActiveSupport::MessageEncryptor service. This approach is demo'd in the [sample_megasearch](https://github.com/jrochkind/sample_megasearch) demo app, for instance implemented in [this commit](https://github.com/jrochkind/sample_megasearch/commit/67465a0c9c834bf40d677297729f47331bc45c90). 
