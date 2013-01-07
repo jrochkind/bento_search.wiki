@@ -28,7 +28,11 @@ Another common use of a custom decorator is to add or change links displayed wit
 
 Bento_search's decorators can call `_h` to get an object that implements current Rails helpers, and `_base` to access the base wrapped model directly (only occasionally needed, when you want to call a pre-decorated implementation). 
 
+You can re-use a decorator with parameterized behavior by querying a ResultItem's `display_configuration` object -- the original engines `for_display` configuration will be copied over into `display_configuration' in each ResultItem fetched. 
+
 Here's an example custom decorator. You could put the source code for the custom decorator in your local `./app/decorators`, or any other `app` sub-class, or, for simple cases, even inline in your bento_search configuration initializer.  
+
+
 
 ```ruby
     class ArticleDecorator < BentoSearch::StandardDecorator
