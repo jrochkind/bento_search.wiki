@@ -24,7 +24,7 @@ Then in that hypothetical `bento_record` action, you can take the unique id and 
        end
      end
 
-You might want to register the RIS mime type with your app for this to work smoothly, eg in your `./config/initializers/mime_types.rb, `Mime::Type.register "application/x-research-info-systems", :ris`
+You might want to register the RIS mime type with your app for this to work smoothly, eg in your `./config/initializers/mime_types.rb`, `Mime::Type.register "application/x-research-info-systems", :ris`
 
 Not every engine supports `#unique_id` or the `#get(unique_id)` function -- look in engine source code, or check `some_engine.respond_to?(:get)`.  If an engine supports `#get`, it ought to support `#unique_id` too, but some engines may support `#unique_id` without `#get`. 
 
