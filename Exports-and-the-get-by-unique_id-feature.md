@@ -3,7 +3,7 @@ Bento_search includes an RISCreator class that can be used to serialize any indi
 ~~~ruby
     results  = some_engine.search("something")
     item     = results.first
-    ris_data = RISCreator.new( bento_item ).export 
+    ris_data = RISCreator.new( item ).export 
 ~~~
 
 Other export format translations may be provided later, as needed. 
