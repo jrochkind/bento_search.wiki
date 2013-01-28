@@ -34,7 +34,7 @@ Refworks accepts imports (to Refworks) in multiple formats, including the RIS Fo
 
 Use `&filter=RIS%20Format`  and `&encoding=65001` (UTF8, BentoSearch RIS exports should be UTF8). 
 
-You supply a callback URL to Refworks, a URL where Refworks can connect back to your app and get one or more records in RIS format. 
+You supply a callback URL to Refworks, a URL where Refworks can connect back to your app and get one or more records in RIS format. A convenient way to construct your app is such that the callback url has one oe more record `unique_id`s embedded in it, possibly along with the registered engine id -- so the app can refetch the record and serialize it out as RIS.
 
 An added challenge with Refworks exports, however, is around authentication. If you are using bento_search with an engine whose results can only be shown to authenticated users, then normally you protect actions revealing these results, requiring authentication. But the callback URL can't require authentication, or Refworks couldn't get to it. But if you do not require any authentication here, than if a third party knew of the refworks callback URL, they could use it to download metadata that they ought not to have access to. 
 
