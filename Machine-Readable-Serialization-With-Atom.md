@@ -29,8 +29,16 @@ The developer of a consumer software is also encouraged to check the source at `
 
 Here are some notes to be aware of when writing a consumer:
 
-*
+* The `updated` element is required by atom at both feed and entry, but bento_search (and it's target search engines) don't really track updated_at, so it will always be filled out to the current timestamp, sorry. 
+* Unique atom:id elements, with URI values, are required by the Atom standard. bento_search will try to construct a basic opaque non-resolvable unique identifier URI by default, using engine_id, entry unique_id, and application base URL. In some cases it won't be able to do so, and will leave out `<id>`, violating the standard. If you'd like to take control of this to ensure an <id> is present to your specifications, including resolvability in your app, simply configure a [decorator](Customizing-Results-Display) for the bento_search engine, which provides a custom `uri_identifier` method. 
+
+* serial publication info is present using the prism vocabulary. prism:coverDate using `yyyy-mm-dd` format (or just `yyyy`), as well as prism:volume, prism:number, prism:startingPage, prism:endingPage, prism:issn, prism:isbn. 
+  * prism:doi is a bare DOI without any kind of URI encapsulation, such as `10.1109/MIC.2005.74` (the prism standard is a bit confusing on this; actually doi might technically not be part of the prism version who's namespace we're using, sorry.). 
+
+* almost every entry-level element is optional in the ResultItem model, so may or may not be present in the serialization. 
+
 * The atom:summary can be plain text or html, marked as specified in the atom spec with attribute `type="text"` or `html`. If html, it may include `<b class="bento_search_highlight">` tags demarcating search-in-context highlighting. 
+
 * For some dcterms elements we provide a custom 'vocabulary' attribute specifying the vocabulary. For instance, one or more `dcterms:type` or `dcterms:language` elements may be provided, specifying values according to different vocabularies, where available. An element with no `vocabulary` attribute is generally an uncontrolled label suitable for presenting directly to the user (usually in English). The `dcterms:type vocabulary='http://github.com/jrochkind/bento_search'` element is bento_search's internal vocabulary. 
   * 
 ```xml
@@ -38,4 +46,5 @@ Here are some notes to be aware of when writing a consumer:
     <dcterms:type>Journal Article</dcterms:type>
     <dcterms:type vocabulary="http://github.com/jrochkind/bento_search/">Article</dcterms:type>
 ```
+
 * The only element we're currently using from bibo is bibo:oclcnum . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
