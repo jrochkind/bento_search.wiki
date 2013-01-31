@@ -27,10 +27,15 @@ Here is a [[sample serialized enhanced atom result]].
 
 The developer of a consumer software is also encouraged to check the source at `./app/views/bento_search/atom_results.atom.builder` and `./app/views/bento_search/_atom_item.atom.builder` as the obviously last word on implementation details. 
 
+## Notes/Docs
+
 Here are some notes to be aware of when writing a consumer:
 
 * The `updated` element is required by atom at both feed and entry, but bento_search (and it's target search engines) don't really track updated_at, so it will always be filled out to the current timestamp, sorry. 
+
+
 * Unique atom:id elements, with URI values, are required by the Atom standard. bento_search will try to construct a basic opaque non-resolvable unique identifier URI by default, using engine_id, entry unique_id, and application base URL. In some cases it won't be able to do so, and will leave out `<id>`, violating the standard. If you'd like to take control of this to ensure an <id> is present to your specifications, including resolvability in your app, simply configure a [decorator](Customizing-Results-Display) for the bento_search engine, which provides a custom `uri_identifier` method. 
+
 
 * serial publication info is present using the prism vocabulary. prism:coverDate using `yyyy-mm-dd` format (or just `yyyy`), as well as `prism:volume`, `prism:number`, `prism:startingPage`, `prism:endingPage`, `prism:issn`, `prism:isbn`. 
   * prism:doi is a bare DOI without any kind of URI encapsulation, such as `10.1109/MIC.2005.74` (the prism standard is a bit confusing on this; actually doi might technically not be part of the prism version who's namespace we're using, sorry.). 
