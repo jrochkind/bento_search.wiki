@@ -45,6 +45,9 @@ Here are some notes to be aware of when writing a consumer:
     <dcterms:type vocabulary="http://schema.org/">http://schema.org/Article</dcterms:type>
     <dcterms:type>Journal Article</dcterms:type>
     <dcterms:type vocabulary="http://github.com/jrochkind/bento_search/">Article</dcterms:type>
+    <dcterms:language vocabulary="http://dbpedia.org/resource/ISO_639-1">es</dcterms:language>
+    <dcterms:language vocabulary="http://dbpedia.org/resource/ISO_639-3">spa</dcterms:language>
+    <dcterms:language>Spanish</dcterms:language>
 ```
 
 * The only element we're currently using from bibo is bibo:oclcnum . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
