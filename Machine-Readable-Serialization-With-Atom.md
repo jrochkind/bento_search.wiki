@@ -4,7 +4,7 @@ While this ought to be able to used in 'feed reader' software expecting an Atom 
 
 You can serialize any `BentoSearch::Results` set to enhanced Atom using the `bento_search/atom_results.atom.builder` view template. Atom requires a feed name and author, so you need to provide, or some rather dumb defaults will be used. You might typically add an atom response format to a rails controller action that's already providing an HTML results page, like so:
 
-~~~ruby
+~~~~ruby
 # ...
 respond_to do |format|
    format.html # default view
@@ -17,5 +17,5 @@ respond_to do |format|
               }      
       ) 
 end
-~~~
+~~~~
 
