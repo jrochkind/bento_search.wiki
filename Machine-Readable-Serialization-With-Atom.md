@@ -60,6 +60,7 @@ Here are some notes to be aware of when writing a consumer:
   * the `dcterms:type` element with no `vocabulary` attribute is often a label passed directly from the underlying search service. 
 
 
+
 * The only element we're currently using from bibo is `bibo:oclcnum` . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
 
 
