@@ -32,10 +32,10 @@ Here are some notes to be aware of when writing a consumer:
 * The `updated` element is required by atom at both feed and entry, but bento_search (and it's target search engines) don't really track updated_at, so it will always be filled out to the current timestamp, sorry. 
 * Unique atom:id elements, with URI values, are required by the Atom standard. bento_search will try to construct a basic opaque non-resolvable unique identifier URI by default, using engine_id, entry unique_id, and application base URL. In some cases it won't be able to do so, and will leave out `<id>`, violating the standard. If you'd like to take control of this to ensure an <id> is present to your specifications, including resolvability in your app, simply configure a [decorator](Customizing-Results-Display) for the bento_search engine, which provides a custom `uri_identifier` method. 
 
-* serial publication info is present using the prism vocabulary. prism:coverDate using `yyyy-mm-dd` format (or just `yyyy`), as well as prism:volume, prism:number, prism:startingPage, prism:endingPage, prism:issn, prism:isbn. 
+* serial publication info is present using the prism vocabulary. prism:coverDate using `yyyy-mm-dd` format (or just `yyyy`), as well as `prism:volume`, `prism:number`, `prism:startingPage`, `prism:endingPage`, `prism:issn`, `prism:isbn`. 
   * prism:doi is a bare DOI without any kind of URI encapsulation, such as `10.1109/MIC.2005.74` (the prism standard is a bit confusing on this; actually doi might technically not be part of the prism version who's namespace we're using, sorry.). 
 
-* almost every entry-level element is optional in the ResultItem model, so may or may not be present in the serialization. 
+* almost every entry-level element is optional in the `ResultItem` model, so may or may not be present in the serialization. 
 
 * The atom:summary can be plain text or html, marked as specified in the atom spec with attribute `type="text"` or `html`. If html, it may include `<b class="bento_search_highlight">` tags demarcating search-in-context highlighting. 
 
@@ -51,4 +51,8 @@ Here are some notes to be aware of when writing a consumer:
 ```
   * the `dcterms:type` element with no `vocabulary` attribute is often a label passed directly from the underlying search service. 
 
-* The only element we're currently using from bibo is bibo:oclcnum . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
+* The only element we're currently using from bibo is `bibo:oclcnum` . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
+
+* `ResultItem#link` (main link, only URL in model) and `ResultItem#other_links` are included if present (as added/modified by your local decorators).  
+  * if a main `#link` is present, it'll be included as `atom:link rel="alternate"`. If it's not present, there will be no `atom:link rel="alternate"`, violating the Atom standard in some cases. 
+  * `#other_links` by default are `rel=related`, but can specify their own rel, their own content `type, and will have `title` filled out with their `BentoSearch::Link#label`. 
