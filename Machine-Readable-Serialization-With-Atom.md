@@ -25,5 +25,7 @@ Experience shows that even if one tried to stick to the letter of the specs of t
 
 Here is a sample serialized enhanced atom result. 
 
+The developer of a consumer software is also encouraged to check the source at `./app/views/bento_search/atom_results.atom.builder` and `./app/views/bento_search/_atom_item.atom.builder` as the obviously last word on implementation. 
+
 Here are some notes to be aware of when writing a consumer:
 
