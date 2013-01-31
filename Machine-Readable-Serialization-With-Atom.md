@@ -32,9 +32,10 @@ Here are some notes to be aware of when writing a consumer:
 *
 * The atom:summary can be plain text or html, marked as specified in the atom spec with attribute `type="text"` or `html`. If html, it may include `<b class="bento_search_highlight">` tags demarcating search-in-context highlighting. 
 * For some dcterms elements we provide a custom 'vocabulary' attribute specifying the vocabulary. For instance, one or more `dcterms:type` or `dcterms:language` elements may be provided, specifying values according to different vocabularies, where available. An element with no `vocabulary` attribute is generally an uncontrolled label suitable for presenting directly to the user (usually in English). The `dcterms:type vocabulary='http://github.com/jrochkind/bento_search'` element is bento_search's internal vocabulary. 
-  * ```
+  * 
+```xml
     <dcterms:type vocabulary="http://schema.org/">http://schema.org/Article</dcterms:type>
     <dcterms:type>Journal Article</dcterms:type>
     <dcterms:type vocabulary="http://github.com/jrochkind/bento_search/">Article</dcterms:type>
-    ```
+```
 * The only element we're currently using from bibo is bibo:oclcnum . Most of our search engines provide oclcnums rarely, but if one is present, that's where it will be serialized. 
