@@ -19,3 +19,11 @@ respond_to do |format|
 end
 ```
 
+The resulting serialization is Atom, although it has some idiosyncracies. It's also been enhanced with some [opensearch](http://www.opensearch.org/Specifications/OpenSearch/1.1#Elements) elements with metadata about the result set itself. EAch individual atom:entry representing an individual item has been enhanced with elements from the [prism](http://www.prismstandard.org/specifications/1.2/modularized/PRISM_prism_namespace_12.pdf), [dcterms](http://dublincore.org/documents/dcmi-terms/), and [bibo](http://bibliontology.com/specification) (just one at the moment!) vocabularies/namespaces, as well as elements from atom itself. We attempt to completely express everything modeled in a BentoSearch::ResultItem.  
+
+Experience shows that even if one tried to stick to the letter of the specs of those namespaces, the consumer would *still* need to discover and code for application-specific choices and idiosyncracies. With this in mind, we have also sometimes been willing to violate the letter or spirit of some of the related vocabularies/specs, when complying completely would have been too expensive without clear benefit to clients, or even counter-productive to clients. So it goes. 
+
+Here is a sample serialized enhanced atom result. 
+
+Here are some notes to be aware of when writing a consumer:
+
