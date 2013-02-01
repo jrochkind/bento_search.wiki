@@ -29,7 +29,13 @@ The developer of a consumer software is also encouraged to check the source at `
 
 ## Notes/Docs
 
-Here are some notes to be aware of when writing a consumer:
+Here are some notes to be aware of when using the Atom-based serialization as fully expressive machine-readable results:
+
+* There is limited feed-level metadata provided via `opensearch` namespaced elements, principally `opensearch:totalItems`. 
+  * There is other feed-level metadata which can usefully be provided in atom/opensearch/etc, but there was no good way to do it in bento_search without knowing the details of the host app. If you'd like, you can write your own rails view template replacing `bento_search/atom_results` providing more complete feed-level metadata, but still re-using the `bento_search/atom_item` partial for rendering the individual item/entries.  For instance, `atom:link` elements with `rel`: self, alternate, prev, next, first, last, search (to an opensearch description). Or `opensearch:Query`
+  * an `atom:id` attribute is required by atom at the feed-level -- the built-in implementation just use the current application request URL that is delivering the atom results. 
+
+
 
 * The `updated` element is required by atom at both feed and entry, but bento_search (and it's target search engines) don't really track updated_at, so it will always be filled out to the current timestamp, sorry. 
 
