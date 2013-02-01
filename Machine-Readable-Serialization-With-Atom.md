@@ -58,7 +58,7 @@ Here are some notes to be aware of when using the Atom-based serialization as fu
 ```xml
     <dcterms:type vocabulary="http://schema.org/">http://schema.org/Article</dcterms:type>
     <dcterms:type>Journal Article</dcterms:type>
-    <dcterms:type vocabulary="http://github.com/jrochkind/bento_search/">Article</dcterms:type>
+    <dcterms:type vocabulary="http://purl.org/NET/bento_search/ontology">Article</dcterms:type>
     <dcterms:language vocabulary="http://dbpedia.org/resource/ISO_639-1">es</dcterms:language>
     <dcterms:language vocabulary="http://dbpedia.org/resource/ISO_639-3">spa</dcterms:language>
     <dcterms:language>Spanish</dcterms:language>
