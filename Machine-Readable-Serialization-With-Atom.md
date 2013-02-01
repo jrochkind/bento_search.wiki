@@ -72,4 +72,4 @@ Here are some notes to be aware of when using the Atom-based serialization as fu
 
 * `ResultItem#link` (main link, only URL in model) and `ResultItem#other_links` are included if present (as added/modified by your local decorators).  
   * if a main `#link` is present, it'll be included as `atom:link rel="alternate"`. If it's not present, there will be no `atom:link rel="alternate"`, violating the Atom standard in some cases. 
-  * `#other_links` by default are `rel=related`, but can specify their own rel, their own content `type, and will have `title` filled out with their `BentoSearch::Link#label`. 
+  * `#other_links` by default are `rel=related`, but can specify their own rel, their own content `type`, and will have `title` filled out with their `BentoSearch::Link#label`. 
