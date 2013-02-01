@@ -50,7 +50,7 @@ Here are some notes to be aware of when using the Atom-based serialization as fu
 * almost every entry-level element is optional in the `ResultItem` model, so may or may not be present in the serialization. 
 
 
-* The atom:summary can be plain text or html, marked as specified in the atom spec with attribute `type="text"` or `html`. If html, it may include `<b class="bento_search_highlight">` tags demarcating search-in-context highlighting. 
+* The atom:summary can be plain text or html, marked as specified in the atom spec with attribute `type="text"` or `html`. If html, it may include `<b class="bento_search_highlight">` tags demarcating search-in-context highlighting. (highlighting of title not currently available in atom response. do you need it?)
 
 
 * For some dcterms elements we provide a custom 'vocabulary' attribute specifying the vocabulary. For instance, one or more `dcterms:type` or `dcterms:language` elements may be provided, specifying values according to different vocabularies, where available. An element with no `vocabulary` attribute is generally an uncontrolled label suitable for presenting directly to the user (usually in English). The `dcterms:type vocabulary='http://github.com/jrochkind/bento_search'` element is bento_search's internal vocabulary. 
