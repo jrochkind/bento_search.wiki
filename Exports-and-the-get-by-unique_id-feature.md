@@ -10,7 +10,7 @@ Other export format translations may be provided later, as needed.
 
 However, using this to actually implement export in a web app can be tricky, because of how a user's transactional flow works in a web app. You'll usually first fetch results and display them to users, and perhaps display them along with an 'export' link.  When the user clicks the export link, and issues a new request to your app -- at that point the app has to figure out what record they were interested in and get an object representing it, so it can be translated to (eg) RIS. 
 
-Bento_search provides a feature where each record can be given an engine-specific unique_id, which can then be used to fetch a record by unique_id.  This feature will likely come in handy for providing exports. You can set up an action in your app that takes a unique id, and create a url routing to it using an individual records unique_id, which might look something like:
+Bento_search provides a feature where each record can be given an engine-specific unique_id, which can then be used to fetch a record by unique_id.  This feature can come in handy for providing exports. You can set up an action in your app that takes a unique id, and create a url routing to it using an individual records unique_id, which might look something like:
 
      bento_record_path( bento_item.unique_id )
 
