@@ -173,7 +173,7 @@ set to the String name of your decorator class.
       #....
       config.for_display do |display|
         #....
-        decorator = "ArticleDecorator"
+        display.decorator = "ArticleDecorator"
       end
    end
 ```
