@@ -68,7 +68,7 @@ can use the the `:ajax_triggered` load mode instead:
 
     <%= bento_search("gbs", :query => "my query", 
                      :semantic_search_field => :title,
-                     :load => :ajax_auto) %>
+                     :load => :ajax_triggered) %>
 
 This will output a hidden (`display:none`) div with class 
 `bento_search_ajax_wait`
