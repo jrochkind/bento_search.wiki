@@ -2,6 +2,8 @@
 
 BentoSearch provides some basic support for initially displaying a placeholder
 progress spinner, and having Javascript call back to get the actual results. 
+The built-in JS code requires JQuery. 
+
 You can also, of course, write your own functionality for this in your own app
 using more primitive bento_search building blocks, no need to fight with this
 functionality if it's not doing what you need. 
