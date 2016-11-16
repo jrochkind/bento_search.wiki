@@ -110,11 +110,39 @@ We're still working out the best devices to support this, feel free
 to ask, or tell us your use case to help us develop the right support,
 or suggest an api. 
 
+## Success callback for custom display
 
-## Custom display
+The AJAX loader supports a Javascript function callback on success, you can use
+to modify the display in custom ways. 
 
-TODO expand docs here
+Starting in bento_search 1.7, you can specify a default callback for all AJAX results
+loading calls:
 
-* wrapper partial can be specified in config
-* an html5 `<meta itemprop="total_items">$count</meta>` is in html snippet,
-  for javascript to extract and use. 
+~~~javascript
+# in javascript
+BentoSearch.ajax_load.default_success_callback = function(div) {
+   # ...
+}
+~~~
+
+The callback will have `this` set to be the already-on-page container DOM element. 
+
+The `div` argument passed in is the new content about to be placed on the page -- it
+has not yet been placed on the page, so does not have a place in the DOM yet. 
+This `div` will also contains an html5 meta tag with the total result count in it, 
+looking like this: `<meta itemprop="total_items" content="232323"/>`. Your success
+callback may want to extract that value to place it somewhere on your page. 
+
+Returning `false` from the success callback will prevent default placement of
+the new content div on the page. You can use this if you want to do something
+custom instead. 
+
+If you want to send a different success callback to each AJAX call, at present
+you'd have to stop using the automatic AJAX loading from `bento_results`, and
+call the JS `BentoSearch.ajax_load` function yourself manually, supplying
+your callback(s).  
+
+
+## To be documented
+
+* a wrapper partial can be specified in config
