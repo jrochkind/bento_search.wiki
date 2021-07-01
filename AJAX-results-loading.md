@@ -48,6 +48,8 @@ serve the HTML results -- as well as configuring routing for the SearchControlle
 
 ## Include the JS
 
+Our ajax load JS has a dependency on JQuery, but it isn't actually expressed formally. The code expects JQuery to be available at `window.JQuery`, sorry! 
+
 ### Sprockets
 
 If you are using sprockets for your JS, just  `//= require 'bento_search/ajax_load` 
