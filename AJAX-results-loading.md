@@ -33,7 +33,7 @@ too, see below).
 Thus, you have to opt-in on a per-engine basis to let SearchController know it's okay to
 serve the HTML results -- as well as configuring routing for the SearchController in general. 
 
-## Configuration
+## Configuration to Enable Feature 
 
 * In your `./config/routes.rb`, you need `BentoSearch::Routes.new(self).draw` in order
   to route to the ajax loader. 
@@ -46,7 +46,7 @@ serve the HTML results -- as well as configuring routing for the SearchControlle
             conf.allow_routable_results = true
            end
 
-## Include the JS
+## Include the JS in your application
 
 Our ajax load JS has a dependency on JQuery, but it isn't actually expressed formally. The code expects JQuery to be available at `window.JQuery`, sorry! 
 
