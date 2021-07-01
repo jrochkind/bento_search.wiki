@@ -33,10 +33,10 @@ too, see below).
 Thus, you have to opt-in on a per-engine basis to let SearchController know it's okay to
 serve the HTML results -- as well as configuring routing for the SearchController in general. 
 
+## Configuration
+
 * In your `./config/routes.rb`, you need `BentoSearch::Routes.new(self).draw` in order
   to route to the ajax loader. 
-* In your asset pipeline, you must have `//= require 'bento_search/ajax_load` 
-  to get the standard JS for ajax loading. (or require 'bento_search' to get all bento_search JS)
 * An engine you want to have AJAX-loaded results needs to be globally
   registered with BentoSearch.register_engine, and needs to have been configured
   with `allow_routable_results = true`
@@ -45,6 +45,19 @@ serve the HTML results -- as well as configuring routing for the SearchControlle
             # ...
             conf.allow_routable_results = true
            end
+
+## Include the JS
+
+### Sprockets
+
+If you are using sprockets for your JS, just  `//= require 'bento_search/ajax_load` 
+to your `app/assets/application.js` file, to get the standard JS for ajax loading. 
+
+### Webpacker
+
+If you would like to include bento_search JS code in the Webpacker-managed JS instead.... TBD. 
+
+
 
 ## Automatic loading of results
 
