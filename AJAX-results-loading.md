@@ -57,9 +57,15 @@ to your `app/assets/application.js` file, to get the standard JS for ajax loadin
 
 ### Webpacker
 
-If you would like to include bento_search JS code in the Webpacker-managed JS instead.... TBD. 
+For use with Webpacker-managed JS, you can *copy* the JS file into your local app by running:
 
+    rails generate bento_search:install:ajax_load_js
 
+Then add to your `app/javascripts/packs/application.js` file, `require '../src/js/bento_search_ajax_load.js'`;
+
+**When you upgrade bento_search, if there have been changes to the JS code, you'll have to run `rails generate bento_search:install:ajax_load_js` after install to copy the new version into your local app.**
+
+Sorry, this is a little bit hacky way of providing support for webpacker, we'll see how it turns out. 
 
 ## Automatic loading of results
 
